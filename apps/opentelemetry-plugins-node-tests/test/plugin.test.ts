@@ -100,6 +100,11 @@ function getTrace(stdOutLines: string[], spanName: string) {
   },
   {
     scriptFile: "build.ts",
+    bundler: "esbuild-esm",
+    distFiles: ["app.mjs"],
+  },
+  {
+    scriptFile: "build.ts",
     bundler: "webpack",
     distFiles: ["app.cjs", "app.cjs.LICENSE.txt"],
   },
