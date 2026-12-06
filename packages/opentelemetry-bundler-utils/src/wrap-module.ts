@@ -34,10 +34,11 @@ export function wrapModule(
     oTelInstrumentationConstructorArgs = "",
   }: ModuleParams
 ): string {
+  // An ESM bundle has no `arguments` when the bundler wraps modules in arrow functions.
   return `
 (function() {
   ${originalSource}
-})(...arguments);
+})(...(typeof arguments === 'undefined' ? [] : arguments));
 {
   const { diag } = require('@opentelemetry/api');
 

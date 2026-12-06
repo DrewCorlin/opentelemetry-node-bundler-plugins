@@ -27,10 +27,10 @@ import { promisify } from "util";
 const exec = promisify(execCb);
 const testDirectory = import.meta.dirname;
 
-function startTestApp(bundler: string) {
+function startTestApp(bundler: string, appFile: string) {
   return spawnSync(
     process.execPath,
-    ["--require", "./test-app/register.cjs", `../test-dist/${bundler}/app.cjs`],
+    ["--require", "./test-app/register.cjs", `../test-dist/${bundler}/${appFile}`],
     {
       cwd: testDirectory,
       timeout: 60_000,
@@ -118,6 +118,12 @@ function getTrace(stdOutLines: string[], spanName: string) {
     bundler: "unplugin-rolldown",
     distFiles: ["app.cjs"],
   },
+  // An ESM bundle has no enclosing function, and Rolldown wraps CommonJS modules in arrow functions.
+  {
+    scriptFile: "build.ts",
+    bundler: "unplugin-rolldown-esm",
+    distFiles: ["app.mjs"],
+  },
 ].forEach(({ scriptFile, bundler, distFiles }) => {
   describe(
     bundler + " can instrument packages via a plugin",
@@ -138,7 +144,7 @@ function getTrace(stdOutLines: string[], spanName: string) {
           `OTEL_NODE_ENABLED_INSTRUMENTATIONS=${enabledInstrumentations.join(",")} tsx ${buildScript}`
         );
 
-        const proc = startTestApp(bundler);
+        const proc = startTestApp(bundler, distFiles[0]);
 
         assert.ifError(proc.error);
         assert.equal(proc.status, 0, `proc.status (${proc.status})`);
