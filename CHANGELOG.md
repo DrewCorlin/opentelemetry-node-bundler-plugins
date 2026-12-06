@@ -1,3 +1,13 @@
+## 4.6.1 (2026-12-06)
+
+### 🩹 Fixes
+
+- support ESM bundles whose module wrappers are arrow functions ([#22](https://github.com/DrewCorlin/-opentelemetry-bundler-plugins/pull/22))
+
+### ❤️ Thank You
+
+- Jonjo McKay @jonjomckay
+
 ## 4.6.0 (2026-08-24)
 
 ### 🚀 Features
