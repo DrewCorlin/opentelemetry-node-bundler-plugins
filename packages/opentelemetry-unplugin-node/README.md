@@ -131,6 +131,15 @@ build();
 
 Functions are supported in instrumentation configs, but be aware that they must be _pure_ (ie: they cannot reference any external values, only their parameters). This is because the configuration object is serialized/deserialized and embedded into the final bundle, and so the external scope of the function will be different than the one in the bundler configuration file.
 
+When bundling to ESM with Rolldown, bundled CommonJS packages may fail with `__dirname is not defined`, because Rolldown 1.1.2 doesn't define `__dirname` or `__filename` in ESM output. A banner adds them:
+
+```typescript
+await bundle.write({
+  format: "esm",
+  banner: "const __filename = import.meta.filename, __dirname = import.meta.dirname;",
+});
+```
+
 ## Supported instrumentations
 
 See [the OpenTelemetry registry](https://opentelemetry.io/ecosystem/registry/?language=js&component=instrumentation) for the supported packages. Any OpenTelemetry plugin should work.
